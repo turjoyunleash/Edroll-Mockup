@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Edroll Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    [x-cloak] { display: none !important; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        }, { once: true });
+      });
+    });
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased" x-data="{ mobileMenu: false }">
+
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#112636]/90 border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html"><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 lg:h-12 w-auto"></a>
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="index.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Home</a>
+          <a href="about.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">About</a>
+          <a href="destinations.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Destinations</a>
+          <a href="services.html" class="text-[#ffd600] font-semibold text-sm">Services</a>
+          <a href="contact.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Contact</a>
+          <a href="index.html#eligibility-engine" class="bg-[#ffd600] text-[#112636] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#ffe033] transition-all">Free Eligibility Check</a>
+        </div>
+        <button @click="mobileMenu = !mobileMenu" type="button" class="lg:hidden text-white p-2" aria-label="Menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+      <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden pb-4 space-y-2 border-t border-white/10 pt-4">
+        <a href="index.html" class="block text-white/80 py-2">Home</a>
+        <a href="about.html" class="block text-white/80 py-2">About</a>
+        <a href="destinations.html" class="block text-white/80 py-2">Destinations</a>
+        <a href="services.html" class="block text-[#ffd600] font-semibold py-2">Services</a>
+        <a href="contact.html" class="block text-white/80 py-2">Contact</a>
+        <a href="index.html#eligibility-engine" class="block bg-[#ffd600] text-[#112636] text-center py-2.5 rounded-lg font-semibold mt-2">Free Eligibility Check</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="relative pt-24 lg:pt-32 pb-16 bg-[#112636]">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" data-fallback="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1920&q=80" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">Your Application Pipeline</h1>
+      <p class="text-white/70 text-lg max-w-2xl mx-auto">A proven four-phase roadmap from profile evaluation to visa clearance.</p>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-[#f8fafc]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-[#112636] text-center mb-16">Four-Phase Student Roadmap</h2>
+      <div class="relative">
+        <div class="absolute left-6 lg:left-1/2 top-0 bottom-0 w-0.5 bg-[#112636]/15 lg:-translate-x-px"></div>
+
+        <div class="relative flex flex-col lg:flex-row gap-6 mb-20 lg:mb-24 pl-14 lg:pl-0">
+          <div class="absolute left-4 lg:left-1/2 lg:-translate-x-1/2 w-5 h-5 bg-[#ffd600] rounded-full ring-4 ring-[#ffd600]/30 z-10 top-2"></div>
+          <div class="lg:w-1/2 lg:pr-14 lg:text-right">
+            <span class="text-[#ffd600] font-bold text-sm">PHASE 01</span>
+            <h3 class="text-2xl font-bold text-[#112636] mt-1 mb-3">Profile Evaluation</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Academic audit, gap analysis, English mapping, and destination matching within 48 hours — at zero cost.</p>
+            <ul class="mt-4 text-sm text-gray-500 space-y-1"><li>Transcript review</li><li>Program shortlisting</li><li>Eligibility scorecard</li></ul>
+          </div>
+          <div class="lg:w-1/2 lg:pl-14">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="Profile evaluation" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+          </div>
+        </div>
+
+        <div class="relative flex flex-col lg:flex-row-reverse gap-6 mb-20 lg:mb-24 pl-14 lg:pl-0">
+          <div class="absolute left-4 lg:left-1/2 lg:-translate-x-1/2 w-5 h-5 bg-[#112636] rounded-full ring-4 ring-[#112636]/20 z-10 top-2"></div>
+          <div class="lg:w-1/2 lg:pl-14">
+            <span class="text-[#ffd600] font-bold text-sm">PHASE 02</span>
+            <h3 class="text-2xl font-bold text-[#112636] mt-1 mb-3">Offer Letter Procurement</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Direct applications, SOP crafting, and CAS/I-20 coordination. Average turnaround: 2–4 weeks.</p>
+            <ul class="mt-4 text-sm text-gray-500 space-y-1"><li>University filing</li><li>SOP & references</li><li>Offer tracking</li></ul>
+          </div>
+          <div class="lg:w-1/2 lg:pr-14">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" alt="Offer letter" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+          </div>
+        </div>
+
+        <div class="relative flex flex-col lg:flex-row gap-6 mb-20 lg:mb-24 pl-14 lg:pl-0">
+          <div class="absolute left-4 lg:left-1/2 lg:-translate-x-1/2 w-5 h-5 bg-[#112636] rounded-full ring-4 ring-[#112636]/20 z-10 top-2"></div>
+          <div class="lg:w-1/2 lg:pr-14 lg:text-right">
+            <span class="text-[#ffd600] font-bold text-sm">PHASE 03</span>
+            <h3 class="text-2xl font-bold text-[#112636] mt-1 mb-3">Sponsorship & Financial Auditing</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Bank statements, GIC, blocked accounts, and sponsor affidavits aligned to embassy requirements.</p>
+            <ul class="mt-4 text-sm text-gray-500 space-y-1"><li>Financial audit</li><li>Sponsor affidavits</li><li>Scholarship support</li></ul>
+          </div>
+          <div class="lg:w-1/2 lg:pl-14">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0a932e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Financial auditing" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+          </div>
+        </div>
+
+        <div class="relative flex flex-col lg:flex-row-reverse gap-6 pl-14 lg:pl-0">
+          <div class="absolute left-4 lg:left-1/2 lg:-translate-x-1/2 w-5 h-5 bg-[#ffd600] rounded-full ring-4 ring-[#ffd600]/30 z-10 top-2"></div>
+          <div class="lg:w-1/2 lg:pl-14">
+            <span class="text-[#ffd600] font-bold text-sm">PHASE 04</span>
+            <h3 class="text-2xl font-bold text-[#112636] mt-1 mb-3">Visa Filing & Clearance</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Dossier prep, biometrics, mock interviews, and post-approval housing and travel coordination.</p>
+            <ul class="mt-4 text-sm text-gray-500 space-y-1"><li>Visa compilation</li><li>Mock interviews</li><li>Pre-departure briefing</li></ul>
+          </div>
+          <div class="lg:w-1/2 lg:pr-14">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" alt="Visa clearance" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-4">Premium Support Solutions</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Specialized services to strengthen every aspect of your application.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all min-h-[420px]">
+          <img src="https://images.unsplash.com/photo-1456513089075-56b5d6a7c8e3?w=600&q=80" alt="SOP Writing" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] via-[#112636]/75 to-[#112636]/30"></div>
+          <div class="relative p-8 h-full flex flex-col justify-end min-h-[420px]">
+            <div class="w-12 h-12 bg-[#ffd600] rounded-lg flex items-center justify-center mb-4"><svg class="w-6 h-6 text-[#112636]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
+            <h3 class="text-xl font-bold text-white mb-3">Premium SOP Writing Framework</h3>
+            <p class="text-white/70 text-sm leading-relaxed mb-4">Program-specific templates, multi-round editing, and plagiarism checks aligned with admissions criteria.</p>
+            <ul class="text-white/60 text-xs space-y-1"><li>UK, USA & Canada statements</li><li>Narrative arc coaching</li><li>University-specific tailoring</li></ul>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all min-h-[420px]">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4571?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="Mock Visa Interview" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] via-[#112636]/75 to-[#112636]/30"></div>
+          <div class="relative p-8 h-full flex flex-col justify-end min-h-[420px]">
+            <div class="w-12 h-12 bg-[#ffd600] rounded-lg flex items-center justify-center mb-4"><svg class="w-6 h-6 text-[#112636]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></div>
+            <h3 class="text-xl font-bold text-white mb-3">Mock Visa Interviews</h3>
+            <p class="text-white/70 text-sm leading-relaxed mb-4">Simulated embassy sessions for UK credibility, US F-1, and Canadian GTE assessments with recorded feedback.</p>
+            <ul class="text-white/60 text-xs space-y-1"><li>1-on-1 specialist sessions</li><li>Country-specific question banks</li><li>Document walkthrough rehearsal</li></ul>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all min-h-[420px]">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Pre-Departure Housing" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] via-[#112636]/75 to-[#112636]/30"></div>
+          <div class="relative p-8 h-full flex flex-col justify-end min-h-[420px]">
+            <div class="w-12 h-12 bg-[#ffd600] rounded-lg flex items-center justify-center mb-4"><svg class="w-6 h-6 text-[#112636]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+            <h3 class="text-xl font-bold text-white mb-3">Pre-Departure Housing Alignment</h3>
+            <p class="text-white/70 text-sm leading-relaxed mb-4">On-campus and private accommodation booking with airport pickup and city orientation guides.</p>
+            <ul class="text-white/60 text-xs space-y-1"><li>Confirmed address before flight</li><li>Homestay referrals</li><li>Banking setup guide</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 text-center">
+        <a href="contact.html" class="inline-block bg-[#ffd600] text-[#112636] px-10 py-4 rounded-lg font-bold hover:bg-[#ffe033] transition-all shadow-xl hover:-translate-y-0.5">Speak With a Counselor</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#112636] border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 mb-4"><p class="text-white/50 text-sm leading-relaxed">Transparent study abroad consultancy helping Bangladeshi students reach world-class universities.</p></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="index.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Home</a></li><li><a href="about.html" class="text-white/50 hover:text-[#ffd600] transition-colors">About</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Destinations</a></li><li><a href="services.html" class="text-[#ffd600]">Services</a></li><li><a href="contact.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Contact</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Destinations</h4><ul class="space-y-2 text-sm"><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">United Kingdom</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Canada</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Australia</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">USA & Europe</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul class="space-y-2 text-sm text-white/50"><li>Dhaka, Bangladesh</li><li>+880 1700-000000</li><li>info@edrolleducation.com</li><li>Sat–Thu: 10 AM – 7 PM</li></ul></div>
+      </div>
+      <div class="border-t border-white/10 pt-8 sm:flex sm:justify-between gap-4"><p class="text-white/40 text-sm">&copy; 2026 Edroll Education. All rights reserved.</p><p class="text-white/40 text-sm">Built for global student success.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

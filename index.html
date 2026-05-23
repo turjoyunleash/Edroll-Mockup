@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edroll Education | Global Study Abroad Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { animation: marquee 32s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    [x-cloak] { display: none !important; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        }, { once: true });
+      });
+    });
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased" x-data="{ mobileMenu: false, activePage: 'home' }">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#112636]/90 border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex-shrink-0">
+          <img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 lg:h-12 w-auto">
+        </a>
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="index.html" class="text-[#ffd600] font-semibold text-sm tracking-wide">Home</a>
+          <a href="about.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm tracking-wide transition-colors">About</a>
+          <a href="destinations.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm tracking-wide transition-colors">Destinations</a>
+          <a href="services.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm tracking-wide transition-colors">Services</a>
+          <a href="contact.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm tracking-wide transition-colors">Contact</a>
+          <a href="#eligibility-engine" class="bg-[#ffd600] text-[#112636] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#ffe033] transition-all shadow-lg shadow-[#ffd600]/20">Free Eligibility Check</a>
+        </div>
+        <button @click="mobileMenu = !mobileMenu" type="button" class="lg:hidden text-white p-2" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden pb-4 space-y-2 border-t border-white/10 pt-4">
+        <a href="index.html" class="block text-[#ffd600] font-semibold py-2">Home</a>
+        <a href="about.html" class="block text-white/80 hover:text-[#ffd600] py-2">About</a>
+        <a href="destinations.html" class="block text-white/80 hover:text-[#ffd600] py-2">Destinations</a>
+        <a href="services.html" class="block text-white/80 hover:text-[#ffd600] py-2">Services</a>
+        <a href="contact.html" class="block text-white/80 hover:text-[#ffd600] py-2">Contact</a>
+        <a href="#eligibility-engine" class="block bg-[#ffd600] text-[#112636] text-center px-5 py-2.5 rounded-lg font-semibold mt-2">Free Eligibility Check</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Cinematic Hero -->
+  <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=85" data-fallback="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&q=80" alt="Historic university campus architecture" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-[#112636]/85 bg-blend-overlay mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#112636]/70 via-[#112636]/80 to-[#112636]"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 text-center lg:text-left">
+      <div class="max-w-2xl mx-auto lg:mx-0">
+        <p class="text-[#ffd600] font-semibold text-xs sm:text-sm tracking-[0.15em] uppercase mb-4">Global University Placement</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+          Study at the <span class="text-[#ffd600]">World's Best</span> Universities
+        </h1>
+        <p class="text-base sm:text-lg text-white/70 mb-8 max-w-lg mx-auto lg:mx-0">
+          UK · Canada · Australia · USA · Europe
+        </p>
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start">
+          <a href="#eligibility-engine" class="bg-[#ffd600] text-[#112636] px-8 py-3.5 rounded-lg font-bold text-sm sm:text-base hover:bg-[#ffe033] transition-all shadow-xl shadow-[#ffd600]/30 hover:-translate-y-0.5">Free Eligibility Check</a>
+          <a href="https://api.whatsapp.com/send?phone=8801700000000&text=Hi%20Edroll%20Education,%20I'd%20like%20to%20connect%20with%20a%20counselor." target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 border-2 border-white/50 text-white px-8 py-3.5 rounded-lg font-semibold text-sm sm:text-base hover:bg-white/10 hover:border-white transition-all">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.918.918l4.458-1.495A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a href="contact.html#book-session"
+             class="inline-flex items-center justify-center gap-2 border-2 border-white/50 text-white px-8 py-3.5 rounded-lg font-semibold text-sm sm:text-base hover:bg-white/10 hover:border-white transition-all">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Book a Session
+          </a>
+        </div>
+      </div>
+      <a href="#eligibility-engine" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 hover:text-[#ffd600] transition-colors group" aria-label="Scroll to eligibility form">
+        <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+        <span class="w-10 h-10 rounded-full border-2 border-[#ffd600]/50 flex items-center justify-center group-hover:border-[#ffd600] group-hover:bg-[#ffd600]/10 transition-all">
+          <svg class="w-5 h-5 text-[#ffd600] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Authority Stat Bar -->
+  <section class="bg-[#ffd600] py-8 lg:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-[#112636]/15">
+        <div class="pt-4 sm:pt-0">
+          <p class="text-4xl lg:text-5xl font-bold text-[#112636]">5,000+</p>
+          <p class="text-sm font-semibold text-[#112636]/75 mt-2 uppercase tracking-wide">Profiles Evaluated</p>
+        </div>
+        <div class="py-4 sm:py-0">
+          <p class="text-4xl lg:text-5xl font-bold text-[#112636]">98%</p>
+          <p class="text-sm font-semibold text-[#112636]/75 mt-2 uppercase tracking-wide">Visa Success Rate</p>
+        </div>
+        <div class="pb-4 sm:pb-0">
+          <p class="text-4xl lg:text-5xl font-bold text-[#112636]">50+</p>
+          <p class="text-sm font-semibold text-[#112636]/75 mt-2 uppercase tracking-wide">Global Partner Universities</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligibility Engine -->
+  <section id="eligibility-engine" class="py-20 lg:py-28 bg-[#f8fafc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-3">Advanced Eligibility Engine</h2>
+        <p class="text-gray-600 max-w-xl mx-auto">Complete in 60 seconds. Receive your personalized profile assessment directly on WhatsApp.</p>
+      </div>
+      <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl shadow-[#112636]/10 border border-gray-100 overflow-hidden"
+           x-data="{
+             name: '',
+             whatsapp: '',
+             destination: '',
+             qualification: '',
+             englishLevel: '',
+             sendWhatsApp() {
+               const text = 'Hi Edroll Education, I just completed the eligibility check on your site.\\n\\n*Name:* ' + this.name + '\\n*Destination:* ' + this.destination + '\\n*Qualification:* ' + this.qualification + '\\n*English Level:* ' + this.englishLevel + '\\n*WhatsApp:* ' + this.whatsapp + '\\n\\nPlease provide my profile assessment.';
+               window.open('https://api.whatsapp.com/send?phone=8801700000000&text=' + encodeURIComponent(text), '_blank');
+             }
+           }">
+        <div class="bg-[#112636] px-8 py-6">
+          <h3 class="text-xl font-bold text-white">Free Profile Assessment</h3>
+          <p class="text-white/60 text-sm mt-1">All fields required for accurate matching</p>
+        </div>
+        <form @submit.prevent="sendWhatsApp()" class="p-8 space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-[#112636] mb-2">Full Name</label>
+            <input type="text" x-model="name" required placeholder="Enter your full name"
+                   class="w-full px-4 py-3.5 rounded-lg border border-gray-200 focus:border-[#112636] focus:ring-2 focus:ring-[#112636]/20 outline-none transition-all">
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-[#112636] mb-2">WhatsApp Number</label>
+              <input type="tel" x-model="whatsapp" required placeholder="+880 1XXX XXXXXX"
+                     class="w-full px-4 py-3.5 rounded-lg border border-gray-200 focus:border-[#112636] focus:ring-2 focus:ring-[#112636]/20 outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-[#112636] mb-2">Preferred Destination</label>
+              <select x-model="destination" required class="w-full px-4 py-3.5 rounded-lg border border-gray-200 focus:border-[#112636] focus:ring-2 focus:ring-[#112636]/20 outline-none transition-all bg-white">
+                <option value="" disabled selected>Select destination</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="USA">USA</option>
+                <option value="Europe">Europe</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-[#112636] mb-2">Last Qualification</label>
+              <select x-model="qualification" required class="w-full px-4 py-3.5 rounded-lg border border-gray-200 focus:border-[#112636] focus:ring-2 focus:ring-[#112636]/20 outline-none transition-all bg-white">
+                <option value="" disabled selected>Select qualification</option>
+                <option value="HSC / A-Level">HSC / A-Level</option>
+                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                <option value="Master's Degree">Master's Degree</option>
+                <option value="Diploma">Diploma</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-[#112636] mb-2">English Level</label>
+              <select x-model="englishLevel" required class="w-full px-4 py-3.5 rounded-lg border border-gray-200 focus:border-[#112636] focus:ring-2 focus:ring-[#112636]/20 outline-none transition-all bg-white">
+                <option value="" disabled selected>Select level</option>
+                <option value="IELTS 5.5 - 6.0">IELTS 5.5 - 6.0</option>
+                <option value="IELTS 6.5 - 7.0">IELTS 6.5 - 7.0</option>
+                <option value="IELTS 7.5+">IELTS 7.5+</option>
+                <option value="MOI Waiver Eligible">MOI Waiver Eligible</option>
+                <option value="Not Yet Tested">Not Yet Tested</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full bg-[#ffd600] text-[#112636] py-4 rounded-lg font-bold text-lg hover:bg-[#ffe033] transition-all shadow-lg shadow-[#ffd600]/30 hover:-translate-y-0.5">
+            Get My Free Assessment via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Edroll -->
+  <section class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-4">Why Choose Edroll Education?</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Four pillars that put students first — every step of the journey.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="bg-[#f8fafc] rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+          <div class="w-14 h-14 bg-[#112636] rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#ffd600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-[#112636] mb-3">Transparency</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Real-time application tracking, honest timelines, and complete visibility at every stage — no surprises.</p>
+        </div>
+        <div class="bg-[#f8fafc] rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+          <div class="w-14 h-14 bg-[#112636] rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#ffd600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-[#112636] mb-3">Zero Hidden Fees</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">What we quote is what you pay. Full cost breakdowns upfront with no concealed processing charges.</p>
+        </div>
+        <div class="bg-[#f8fafc] rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+          <div class="w-14 h-14 bg-[#112636] rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#ffd600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-[#112636] mb-3">Direct University Entry</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">50+ accredited partner institutions for faster offer letters and direct admission — no unnecessary intermediaries.</p>
+        </div>
+        <div class="bg-[#f8fafc] rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100">
+          <div class="w-14 h-14 bg-[#112636] rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-[#ffd600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-[#112636] mb-3">Post-Visa Logistics</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Accommodation alignment, airport coordination, and pre-departure briefing until you are settled on campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Destinations -->
+  <section class="py-20 lg:py-28 bg-[#f8fafc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 gap-4">
+        <div>
+          <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-3">Key Destinations</h2>
+          <p class="text-gray-600 max-w-xl">Premium study corridors with upcoming intake windows.</p>
+        </div>
+        <a href="destinations.html" class="text-[#112636] font-semibold text-sm hover:text-[#ffd600] transition-colors inline-flex items-center gap-2">View All <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <a href="destinations.html" class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="UK" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] to-transparent"></div>
+          <div class="absolute bottom-0 p-5"><h3 class="text-white font-bold text-lg">United Kingdom</h3><p class="text-[#ffd600] text-xs font-semibold mt-1">Sep/Oct 2026 · Jan 2027</p></div>
+        </a>
+        <a href="destinations.html" class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1517935708131-2713d332aa91?w=600&q=80" alt="Canada" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] to-transparent"></div>
+          <div class="absolute bottom-0 p-5"><h3 class="text-white font-bold text-lg">Canada</h3><p class="text-[#ffd600] text-xs font-semibold mt-1">Sep 2026 · Jan 2027</p></div>
+        </a>
+        <a href="destinations.html" class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Australia" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] to-transparent"></div>
+          <div class="absolute bottom-0 p-5"><h3 class="text-white font-bold text-lg">Australia</h3><p class="text-[#ffd600] text-xs font-semibold mt-1">Feb 2027 · Jul 2027</p></div>
+        </a>
+        <a href="destinations.html" class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="USA" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] to-transparent"></div>
+          <div class="absolute bottom-0 p-5"><h3 class="text-white font-bold text-lg">USA</h3><p class="text-[#ffd600] text-xs font-semibold mt-1">Aug 2026 · Jan 2027</p></div>
+        </a>
+        <a href="destinations.html" class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 sm:col-span-2 xl:col-span-1">
+          <img src="https://images.unsplash.com/photo-1505765333795-6ef00a34f904?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" data-fallback="https://images.unsplash.com/photo-1467269204594-9661b134ffbc?w=600&q=80" alt="Europe" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#112636] to-transparent"></div>
+          <div class="absolute bottom-0 p-5"><h3 class="text-white font-bold text-lg">Europe</h3><p class="text-[#ffd600] text-xs font-semibold mt-1">Sep/Oct 2026 · Feb 2027</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Marquee -->
+  <section class="py-12 bg-[#112636] overflow-hidden">
+    <p class="text-center text-white/40 text-xs font-semibold tracking-[0.25em] uppercase mb-8">Global Partner Universities</p>
+    <div class="flex marquee-track whitespace-nowrap w-max">
+      <div class="flex items-center gap-12 px-8">
+        <span class="text-white/90 text-lg font-bold">University of Manchester</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Toronto</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Monash University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Arizona State University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">TU Munich</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Birmingham</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Alberta</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Deakin University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Northeastern University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Amsterdam</span><span class="text-[#ffd600]">◆</span>
+      </div>
+      <div class="flex items-center gap-12 px-8">
+        <span class="text-white/90 text-lg font-bold">University of Manchester</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Toronto</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Monash University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Arizona State University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">TU Munich</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Birmingham</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Alberta</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Deakin University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">Northeastern University</span><span class="text-[#ffd600]">◆</span>
+        <span class="text-white/90 text-lg font-bold">University of Amsterdam</span><span class="text-[#ffd600]">◆</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Filter -->
+  <section class="py-20 lg:py-28 bg-white" x-data="{ level: 'undergraduate', stream: 'stem' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-4">Popular Programs & Entry Requirements</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Filter by study level and academic stream.</p>
+      </div>
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex bg-[#f8fafc] rounded-xl p-1.5 border border-gray-100 shadow-sm">
+          <button type="button" @click="level = 'undergraduate'" :class="level === 'undergraduate' ? 'bg-[#ffd600] text-[#112636] shadow-md' : 'text-gray-600'" class="px-6 py-2.5 rounded-lg font-semibold text-sm transition-all">Undergraduate</button>
+          <button type="button" @click="level = 'postgraduate'" :class="level === 'postgraduate' ? 'bg-[#ffd600] text-[#112636] shadow-md' : 'text-gray-600'" class="px-6 py-2.5 rounded-lg font-semibold text-sm transition-all">Postgraduate</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <button type="button" @click="stream = 'stem'" :class="stream === 'stem' ? 'bg-[#112636] text-[#ffd600]' : 'bg-[#f8fafc] text-gray-600 border border-gray-200'" class="px-5 py-2 rounded-full font-medium text-sm transition-all">STEM</button>
+        <button type="button" @click="stream = 'business'" :class="stream === 'business' ? 'bg-[#112636] text-[#ffd600]' : 'bg-[#f8fafc] text-gray-600 border border-gray-200'" class="px-5 py-2 rounded-full font-medium text-sm transition-all">Business</button>
+        <button type="button" @click="stream = 'healthcare'" :class="stream === 'healthcare' ? 'bg-[#112636] text-[#ffd600]' : 'bg-[#f8fafc] text-gray-600 border border-gray-200'" class="px-5 py-2 rounded-full font-medium text-sm transition-all">Healthcare</button>
+      </div>
+      <template x-if="level === 'undergraduate' && stream === 'stem'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Computer Science</h3><p class="text-gray-500 text-sm mb-4">UK · Canada · Australia</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ HSC/A-Level with Math</li><li>✓ IELTS 6.0 (5.5 min)</li><li>✓ GPA 3.0+ / 60%+</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BEng Mechanical Engineering</h3><p class="text-gray-500 text-sm mb-4">UK · USA · Europe</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Math, Physics, Chemistry</li><li>✓ IELTS 6.5 overall</li><li>✓ Study gap max 2 years</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Data Science</h3><p class="text-gray-500 text-sm mb-4">Canada · Australia</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Math & Statistics</li><li>✓ IELTS 6.0 or MOI</li><li>✓ Portfolio optional</li></ul></div>
+        </div>
+      </template>
+      <template x-if="level === 'undergraduate' && stream === 'business'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BBA Business Administration</h3><p class="text-gray-500 text-sm mb-4">UK · Canada · USA</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ HSC any group</li><li>✓ IELTS 6.0</li><li>✓ GPA 2.8+</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Accounting & Finance</h3><p class="text-gray-500 text-sm mb-4">UK · Australia</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Math/Accounting</li><li>✓ IELTS 6.5</li><li>✓ Gap max 3 years</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Marketing</h3><p class="text-gray-500 text-sm mb-4">Europe · Canada</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Any HSC discipline</li><li>✓ IELTS 6.0 or MOI</li><li>✓ Personal statement</li></ul></div>
+        </div>
+      </template>
+      <template x-if="level === 'undergraduate' && stream === 'healthcare'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Nursing</h3><p class="text-gray-500 text-sm mb-4">UK · Australia · Canada</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ HSC Science</li><li>✓ IELTS 7.0 (6.5 min)</li><li>✓ Health screening</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Public Health</h3><p class="text-gray-500 text-sm mb-4">UK · USA</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Science preferred</li><li>✓ IELTS 6.5</li><li>✓ Volunteer experience</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">BSc Biomedical Science</h3><p class="text-gray-500 text-sm mb-4">UK · Europe</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Biology & Chemistry</li><li>✓ IELTS 6.5</li><li>✓ Lab experience preferred</li></ul></div>
+        </div>
+      </template>
+      <template x-if="level === 'postgraduate' && stream === 'stem'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc Artificial Intelligence</h3><p class="text-gray-500 text-sm mb-4">UK · Canada · USA</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ CS/IT Bachelor's</li><li>✓ IELTS 6.5</li><li>✓ CGPA 3.0+</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MEng Civil Engineering</h3><p class="text-gray-500 text-sm mb-4">UK · Australia</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ BEng related field</li><li>✓ IELTS 6.5</li><li>✓ Gap max 5 years</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc Cybersecurity</h3><p class="text-gray-500 text-sm mb-4">UK · USA · Europe</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ IT/CS Bachelor's</li><li>✓ IELTS 6.5 or MOI</li><li>✓ Work experience preferred</li></ul></div>
+        </div>
+      </template>
+      <template x-if="level === 'postgraduate' && stream === 'business'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MBA</h3><p class="text-gray-500 text-sm mb-4">UK · Canada · USA</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Bachelor's + 2 yrs exp</li><li>✓ IELTS 6.5</li><li>✓ GMAT optional</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc Finance</h3><p class="text-gray-500 text-sm mb-4">UK · Europe</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Finance/Econ degree</li><li>✓ IELTS 6.5</li><li>✓ Quantitative background</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc International Business</h3><p class="text-gray-500 text-sm mb-4">Australia · Canada</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Any Bachelor's</li><li>✓ IELTS 6.5 or MOI</li><li>✓ SOP required</li></ul></div>
+        </div>
+      </template>
+      <template x-if="level === 'postgraduate' && stream === 'healthcare'">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc Public Health</h3><p class="text-gray-500 text-sm mb-4">UK · USA · Australia</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Health/Science degree</li><li>✓ IELTS 6.5</li><li>✓ Work experience</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MSc Clinical Pharmacy</h3><p class="text-gray-500 text-sm mb-4">UK · Canada</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ BPharm equivalent</li><li>✓ IELTS 7.0</li><li>✓ Licensing check</li></ul></div>
+          <div class="bg-[#f8fafc] rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all"><h3 class="font-bold text-[#112636] text-lg mb-1">MPH</h3><p class="text-gray-500 text-sm mb-4">USA · Europe</p><ul class="text-sm text-gray-600 space-y-2"><li>✓ Any Bachelor's</li><li>✓ IELTS 6.5–7.0</li><li>✓ Health sector exp a plus</li></ul></div>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 lg:py-28 bg-[#f8fafc]" x-data="{
+    current: 0,
+    testimonials: [
+      { name: 'Rafiq Ahmed', uni: 'University of Manchester', country: 'UK', date: 'Visa Granted: 14 Jan 2026', image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', quote: 'Edroll handled everything transparently. My visa came through in just 3 weeks after my CAS was issued.' },
+      { name: 'Nusrat Jahan', uni: 'University of Toronto', country: 'Canada', date: 'Visa Granted: 28 Feb 2026', image: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', quote: 'The team guided me through my GIC and study permit with zero stress. Direct university entry made all the difference.' },
+      { name: 'Tanvir Hasan', uni: 'Monash University', country: 'Australia', date: 'Visa Granted: 05 Mar 2026', image: 'https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', quote: 'From profile evaluation to pre-departure housing, Edroll was with me every step.' },
+      { name: 'Sadia Rahman', uni: 'Arizona State University', country: 'USA', date: 'Visa Granted: 19 Feb 2026', image: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', quote: 'Mock visa interview prep was a game-changer. I felt completely confident at my F-1 embassy interview.' }
+    ],
+    next() { this.current = (this.current + 1) % this.testimonials.length; },
+    prev() { this.current = (this.current - 1 + this.testimonials.length) % this.testimonials.length; }
+  }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#112636] mb-4">Verified Student Success Stories</h2>
+        <p class="text-gray-600">Real students · Real universities · Real visa grants</p>
+      </div>
+      <div class="max-w-3xl mx-auto relative min-h-[280px]">
+        <template x-for="(t, i) in testimonials" :key="i">
+          <div x-show="current === i" x-transition class="bg-white rounded-2xl p-8 lg:p-10 shadow-xl border border-gray-100">
+            <div class="flex items-center gap-4 mb-6">
+              <img :src="t.image" :alt="t.name" class="w-16 h-16 rounded-full object-cover ring-4 ring-[#ffd600]/40">
+              <div>
+                <h3 class="font-bold text-[#112636] text-lg" x-text="t.name"></h3>
+                <p class="text-sm text-gray-500"><span x-text="t.country"></span> · <span x-text="t.uni"></span></p>
+                <p class="text-xs text-[#ffd600] font-semibold mt-0.5" x-text="t.date"></p>
+              </div>
+            </div>
+            <p class="text-gray-700 text-lg leading-relaxed italic">"<span x-text="t.quote"></span>"</p>
+          </div>
+        </template>
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <button type="button" @click="prev()" class="w-12 h-12 rounded-full border-2 border-[#112636] text-[#112636] flex items-center justify-center hover:bg-[#112636] hover:text-white transition-all" aria-label="Previous"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+          <template x-for="(t, i) in testimonials" :key="'d'+i"><button type="button" @click="current = i" :class="current === i ? 'bg-[#ffd600] w-8' : 'bg-gray-300 w-2'" class="h-2 rounded-full transition-all"></button></template>
+          <button type="button" @click="next()" class="w-12 h-12 rounded-full border-2 border-[#112636] text-[#112636] flex items-center justify-center hover:bg-[#112636] hover:text-white transition-all" aria-label="Next"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-[#112636]">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">Ready to Start Your Global Journey?</h2>
+      <p class="text-white/60 mb-8 max-w-xl mx-auto">Join thousands of students who trusted Edroll Education for study abroad success.</p>
+      <a href="#eligibility-engine" class="inline-block bg-[#ffd600] text-[#112636] px-10 py-4 rounded-lg font-bold hover:bg-[#ffe033] transition-all shadow-xl hover:-translate-y-0.5">Get Free Eligibility Check</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#112636] border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 mb-4"><p class="text-white/50 text-sm leading-relaxed">Transparent study abroad consultancy helping Bangladeshi students reach world-class universities.</p></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="index.html" class="text-[#ffd600]">Home</a></li><li><a href="about.html" class="text-white/50 hover:text-[#ffd600] transition-colors">About</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Destinations</a></li><li><a href="services.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Services</a></li><li><a href="contact.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Contact</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Destinations</h4><ul class="space-y-2 text-sm"><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">United Kingdom</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Canada</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Australia</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">USA & Europe</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul class="space-y-2 text-sm text-white/50"><li>Dhaka, Bangladesh</li><li>+880 1700-000000</li><li>info@edrolleducation.com</li><li>Sat–Thu: 10 AM – 7 PM</li></ul></div>
+      </div>
+      <div class="border-t border-white/10 pt-8 text-center sm:text-left sm:flex sm:justify-between gap-4"><p class="text-white/40 text-sm">&copy; 2026 Edroll Education. All rights reserved.</p><p class="text-white/40 text-sm">Built for global student success.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Destinations | Edroll Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    [x-cloak] { display: none !important; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        }, { once: true });
+      });
+    });
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased" x-data="{ mobileMenu: false }">
+
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#112636]/90 border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html"><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 lg:h-12 w-auto"></a>
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="index.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Home</a>
+          <a href="about.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">About</a>
+          <a href="destinations.html" class="text-[#ffd600] font-semibold text-sm">Destinations</a>
+          <a href="services.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Services</a>
+          <a href="contact.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Contact</a>
+          <a href="index.html#eligibility-engine" class="bg-[#ffd600] text-[#112636] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#ffe033] transition-all">Free Eligibility Check</a>
+        </div>
+        <button @click="mobileMenu = !mobileMenu" type="button" class="lg:hidden text-white p-2" aria-label="Menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+      <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden pb-4 space-y-2 border-t border-white/10 pt-4">
+        <a href="index.html" class="block text-white/80 py-2">Home</a>
+        <a href="about.html" class="block text-white/80 py-2">About</a>
+        <a href="destinations.html" class="block text-[#ffd600] font-semibold py-2">Destinations</a>
+        <a href="services.html" class="block text-white/80 py-2">Services</a>
+        <a href="contact.html" class="block text-white/80 py-2">Contact</a>
+        <a href="index.html#eligibility-engine" class="block bg-[#ffd600] text-[#112636] text-center py-2.5 rounded-lg font-semibold mt-2">Free Eligibility Check</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="relative pt-24 lg:pt-32 pb-16 bg-[#112636]">
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" data-fallback="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1920&q=80" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">Global Study Destinations</h1>
+      <p class="text-white/70 text-lg max-w-2xl mx-auto">Intakes, finances, and entry criteria — dynamically tailored to your target country.</p>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-[#f8fafc]"
+    x-data="{
+      activeTab: 'uk',
+      openAccordion: null,
+      data: {
+        uk: { name: 'United Kingdom', flag: '🇬🇧', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc: 'Russell Group universities, 1-year Masters, and Graduate Route visas.', ug: '£12,000 – £22,000', pg: '£14,000 – £28,000', scholarship: 'Up to 50% tuition waiver', wage: '20 hrs/wk · £12–15/hr', living: '£12,000 – £15,000', ielts: 'UG IELTS 6.0 (5.5 min) · PG IELTS 6.5 (6.0 min) · Nursing 7.0', moi: 'MOI accepted by 60%+ partners for PG within 5 years.', gap: 'UG max 2 years · PG max 5 years with justification' },
+        canada: { name: 'Canada', flag: '🇨🇦', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc: 'Affordable tuition, PGWP pathways, and GIC study permit support.', ug: 'CAD 18,000 – 35,000', pg: 'CAD 15,000 – 30,000', scholarship: 'CAD 5,000 – 15,000/yr', wage: '20 hrs/wk · CAD 15–22/hr', living: 'CAD 12,000 – 18,000', ielts: 'UG IELTS 6.0 · PG IELTS 6.5 · Some colleges accept 5.5 with EAP', moi: 'Select universities accept MOI with official English instruction letter.', gap: 'UG max 3 years · PG max 5 years · SOP gap explanation required' },
+        australia: { name: 'Australia', flag: '🇦🇺', image: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc: 'Strong post-study work rights. February and July intakes.', ug: 'AUD 25,000 – 45,000', pg: 'AUD 22,000 – 42,000', scholarship: '15% – 50% merit-based', wage: '48 hrs/fortnight · AUD 23+/hr', living: 'AUD 21,000 – 25,000', ielts: 'UG IELTS 6.0 · PG IELTS 6.5 · Nursing 7.0 each band', moi: 'Limited MOI; IELTS often required for visa.', gap: 'UG max 2 years · PG max 4 years · GTE must address gaps' },
+        usa: { name: 'United States', flag: '🇺🇸', image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc: 'Top-ranked universities with OPT and F-1 visa prep.', ug: 'USD 20,000 – 45,000', pg: 'USD 18,000 – 55,000', scholarship: 'USD 5,000 – 25,000/yr', wage: '20 hrs/wk on-campus · USD 12+/hr', living: 'USD 15,000 – 25,000', ielts: 'UG TOEFL 79+ / IELTS 6.0 · PG IELTS 6.5–7.0', moi: 'University-dependent; transcript must note English medium.', gap: 'Flexible with strong SOP; 3+ year gaps need employment proof' },
+        europe: { name: 'Europe', flag: '🇪🇺', image: 'https://images.unsplash.com/photo-1505765333795-6ef00a34f904?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc: 'Low-tuition English programs across Germany, Netherlands, Ireland & France.', ug: '€0 – €15,000', pg: '€0 – €20,000', scholarship: 'Full/partial waivers available', wage: '20 hrs/wk · €12–18/hr', living: '€8,000 – €12,000', ielts: 'IELTS 6.0–6.5 or equivalent · TestDaF for German programs', moi: 'Widely accepted in Netherlands & Ireland; Germany may need extra proof.', gap: 'Varies by country; Germany strict on chronological education' }
+      }
+    }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <template x-for="tab in ['uk','canada','australia','usa','europe']" :key="tab">
+          <button type="button" @click="activeTab = tab"
+            :class="activeTab === tab ? 'bg-[#ffd600] text-[#112636] shadow-lg' : 'bg-white text-gray-600 border border-gray-200 hover:border-[#112636]'"
+            class="px-5 py-3 rounded-full font-semibold text-sm transition-all capitalize"
+            x-text="data[tab].flag + ' ' + data[tab].name"></button>
+        </template>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center mb-16" x-show="true">
+        <div>
+          <h2 class="text-3xl font-bold text-[#112636] mb-4" x-text="data[activeTab].flag + ' ' + data[activeTab].name"></h2>
+          <p class="text-gray-600 leading-relaxed" x-text="data[activeTab].desc"></p>
+        </div>
+        <img :src="data[activeTab].image" :alt="data[activeTab].name" data-fallback="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80" class="rounded-2xl shadow-xl w-full h-72 object-cover">
+      </div>
+
+      <h3 class="text-2xl font-bold text-[#112636] mb-8 text-center">Upcoming Intake Timelines</h3>
+      <div class="grid md:grid-cols-2 gap-6 mb-16">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-[#ffd600] hover:shadow-xl transition-all">
+          <span class="inline-block bg-[#112636] text-[#ffd600] text-xs font-bold px-3 py-1 rounded-full mb-4">LAST-CALL INTAKE</span>
+          <h4 class="text-xl font-bold text-[#112636] mb-4">September / October 2026</h4>
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li class="flex justify-between border-b border-gray-100 pb-2"><span>Application Deadline</span><span class="font-semibold text-[#112636]">15 June 2026</span></li>
+            <li class="flex justify-between border-b border-gray-100 pb-2"><span>Offer Letter Target</span><span class="font-semibold text-[#112636]">30 July 2026</span></li>
+            <li class="flex justify-between border-b border-gray-100 pb-2"><span>Visa Filing Window</span><span class="font-semibold text-[#112636]">Aug – Sep 2026</span></li>
+            <li class="flex justify-between"><span>Classes Begin</span><span class="font-semibold text-[#112636]">Sep / Oct 2026</span></li>
+          </ul>
+        </div>
+        <div class="bg-[#112636] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all">
+          <span class="inline-block bg-[#ffd600] text-[#112636] text-xs font-bold px-3 py-1 rounded-full mb-4">PEAK INTAKE</span>
+          <h4 class="text-xl font-bold text-white mb-4">January / February 2027</h4>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li class="flex justify-between border-b border-white/10 pb-2"><span>Application Deadline</span><span class="font-semibold text-[#ffd600]">15 Oct 2026</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span>Offer Letter Target</span><span class="font-semibold text-[#ffd600]">30 Nov 2026</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span>Visa Filing Window</span><span class="font-semibold text-[#ffd600]">Dec 2026 – Jan 2027</span></li>
+            <li class="flex justify-between"><span>Classes Begin</span><span class="font-semibold text-[#ffd600]">Jan / Feb 2027</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="text-2xl font-bold text-[#112636] mb-8 text-center">Financial Overview — <span x-text="data[activeTab].name"></span></h3>
+      <div class="overflow-x-auto rounded-2xl shadow-lg border border-gray-100 mb-16">
+        <table class="w-full text-sm">
+          <thead class="bg-[#112636] text-white">
+            <tr><th class="px-6 py-4 text-left font-semibold">Category</th><th class="px-6 py-4 text-left font-semibold">Details</th></tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-100">
+            <tr class="hover:bg-[#f8fafc]"><td class="px-6 py-4 font-medium text-[#112636]">Annual Tuition (UG)</td><td class="px-6 py-4 text-gray-600" x-text="data[activeTab].ug"></td></tr>
+            <tr class="hover:bg-[#f8fafc]"><td class="px-6 py-4 font-medium text-[#112636]">Annual Tuition (PG)</td><td class="px-6 py-4 text-gray-600" x-text="data[activeTab].pg"></td></tr>
+            <tr class="hover:bg-[#f8fafc]"><td class="px-6 py-4 font-medium text-[#112636]">Internal Scholarships</td><td class="px-6 py-4 text-gray-600" x-text="data[activeTab].scholarship"></td></tr>
+            <tr class="hover:bg-[#f8fafc]"><td class="px-6 py-4 font-medium text-[#112636]">Part-Time Weekly Wage</td><td class="px-6 py-4 text-gray-600" x-text="data[activeTab].wage"></td></tr>
+            <tr class="hover:bg-[#f8fafc]"><td class="px-6 py-4 font-medium text-[#112636]">Living Cost (Annual)</td><td class="px-6 py-4 text-gray-600" x-text="data[activeTab].living"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-2xl font-bold text-[#112636] mb-8 text-center">Entry Criteria</h3>
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+          <button type="button" @click="openAccordion = openAccordion === 'ielts' ? null : 'ielts'" class="w-full flex items-center justify-between px-6 py-5 hover:bg-[#f8fafc] transition-colors">
+            <span class="font-bold text-[#112636]">IELTS Band Requirements</span>
+            <svg :class="openAccordion === 'ielts' ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div x-show="openAccordion === 'ielts'" x-transition class="px-6 pb-5 border-t border-gray-100">
+            <p class="text-sm text-gray-600 pt-4 leading-relaxed" x-text="data[activeTab].ielts"></p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+          <button type="button" @click="openAccordion = openAccordion === 'moi' ? null : 'moi'" class="w-full flex items-center justify-between px-6 py-5 hover:bg-[#f8fafc] transition-colors">
+            <span class="font-bold text-[#112636]">Medium of Instruction (MOI) Waivers</span>
+            <svg :class="openAccordion === 'moi' ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div x-show="openAccordion === 'moi'" x-transition class="px-6 pb-5 border-t border-gray-100">
+            <p class="text-sm text-gray-600 pt-4 leading-relaxed" x-text="data[activeTab].moi"></p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+          <button type="button" @click="openAccordion = openAccordion === 'gap' ? null : 'gap'" class="w-full flex items-center justify-between px-6 py-5 hover:bg-[#f8fafc] transition-colors">
+            <span class="font-bold text-[#112636]">Maximum Accepted Study Gaps</span>
+            <svg :class="openAccordion === 'gap' ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div x-show="openAccordion === 'gap'" x-transition class="px-6 pb-5 border-t border-gray-100">
+            <p class="text-sm text-gray-600 pt-4 leading-relaxed" x-text="data[activeTab].gap"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <a href="index.html#eligibility-engine" class="inline-block bg-[#ffd600] text-[#112636] px-10 py-4 rounded-lg font-bold hover:bg-[#ffe033] transition-all shadow-xl hover:-translate-y-0.5">Check Eligibility for This Destination</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#112636] border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 mb-4"><p class="text-white/50 text-sm leading-relaxed">Transparent study abroad consultancy helping Bangladeshi students reach world-class universities.</p></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="index.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Home</a></li><li><a href="about.html" class="text-white/50 hover:text-[#ffd600] transition-colors">About</a></li><li><a href="destinations.html" class="text-[#ffd600]">Destinations</a></li><li><a href="services.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Services</a></li><li><a href="contact.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Contact</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Destinations</h4><ul class="space-y-2 text-sm"><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">United Kingdom</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Canada</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Australia</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">USA & Europe</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul class="space-y-2 text-sm text-white/50"><li>Dhaka, Bangladesh</li><li>+880 1700-000000</li><li>info@edrolleducation.com</li><li>Sat–Thu: 10 AM – 7 PM</li></ul></div>
+      </div>
+      <div class="border-t border-white/10 pt-8 sm:flex sm:justify-between gap-4"><p class="text-white/40 text-sm">&copy; 2026 Edroll Education. All rights reserved.</p><p class="text-white/40 text-sm">Built for global student success.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

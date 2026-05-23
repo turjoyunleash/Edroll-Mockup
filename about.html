@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Edroll Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    [x-cloak] { display: none !important; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        }, { once: true });
+      });
+    });
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased" x-data="{ mobileMenu: false }">
+
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#112636]/90 border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html"><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 lg:h-12 w-auto"></a>
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="index.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Home</a>
+          <a href="about.html" class="text-[#ffd600] font-semibold text-sm">About</a>
+          <a href="destinations.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Destinations</a>
+          <a href="services.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Services</a>
+          <a href="contact.html" class="text-white/80 hover:text-[#ffd600] font-medium text-sm transition-colors">Contact</a>
+          <a href="index.html#eligibility-engine" class="bg-[#ffd600] text-[#112636] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#ffe033] transition-all">Free Eligibility Check</a>
+        </div>
+        <button @click="mobileMenu = !mobileMenu" type="button" class="lg:hidden text-white p-2" aria-label="Menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+      <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden pb-4 space-y-2 border-t border-white/10 pt-4">
+        <a href="index.html" class="block text-white/80 py-2">Home</a>
+        <a href="about.html" class="block text-[#ffd600] font-semibold py-2">About</a>
+        <a href="destinations.html" class="block text-white/80 py-2">Destinations</a>
+        <a href="services.html" class="block text-white/80 py-2">Services</a>
+        <a href="contact.html" class="block text-white/80 py-2">Contact</a>
+        <a href="index.html#eligibility-engine" class="block bg-[#ffd600] text-[#112636] text-center py-2.5 rounded-lg font-semibold mt-2">Free Eligibility Check</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="relative pt-24 lg:pt-32 pb-16 min-h-[360px] flex items-end">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=85" data-fallback="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1920&q=80" alt="Edroll consultancy workspace" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-[#112636]/80"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-6">
+      <h1 class="text-4xl lg:text-5xl font-bold text-white">About Edroll Education</h1>
+      <p class="text-white/70 mt-3 max-w-lg">Transparent study abroad guidance from Dhaka.</p>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-[#112636] mb-4">Mission & Values</h2>
+          <p class="text-gray-600 leading-relaxed mb-6">We help Bangladeshi students reach top global universities with honest advice, visible timelines, and zero hidden fees.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-[#f8fafc] rounded-xl p-4 border border-gray-100"><h3 class="font-bold text-[#112636] text-sm">Integrity</h3><p class="text-xs text-gray-500 mt-1">Straight answers, always.</p></div>
+            <div class="bg-[#f8fafc] rounded-xl p-4 border border-gray-100"><h3 class="font-bold text-[#112636] text-sm">Transparency</h3><p class="text-xs text-gray-500 mt-1">Track every milestone.</p></div>
+            <div class="bg-[#f8fafc] rounded-xl p-4 border border-gray-100"><h3 class="font-bold text-[#112636] text-sm">Direct Entry</h3><p class="text-xs text-gray-500 mt-1">50+ partner universities.</p></div>
+            <div class="bg-[#f8fafc] rounded-xl p-4 border border-gray-100"><h3 class="font-bold text-[#112636] text-sm">End-to-End</h3><p class="text-xs text-gray-500 mt-1">Visa to arrival support.</p></div>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=85" data-fallback="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Students at consulting session" class="rounded-2xl shadow-2xl w-full h-80 lg:h-[420px] object-cover">
+          <div class="absolute -bottom-4 -left-4 bg-[#ffd600] text-[#112636] rounded-xl px-5 py-4 shadow-xl">
+            <p class="text-2xl font-bold">5,000+</p>
+            <p class="text-xs font-semibold">Profiles Evaluated</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-[#f8fafc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-[#112636] mb-2">Our Team</h2>
+        <p class="text-gray-500 text-sm">Dhaka-based advisors guiding your global journey</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#112636]/5">
+            <img src="https://images.pexels.com/photos/28340068/pexels-photo-28340068.jpeg?auto=compress&cs=tinysrgb&w=500&h=625&fit=crop" data-fallback="https://images.pexels.com/photos/7179687/pexels-photo-7179687.jpeg?auto=compress&cs=tinysrgb&w=500&fit=crop" alt="Arif Rahman, Bangladeshi education advisor" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-[#112636]">Arif Rahman</h3>
+            <p class="text-[#ffd600] text-sm font-semibold mt-0.5">Founder & CEO</p>
+            <p class="text-gray-500 text-xs mt-2">UK & Canada admissions</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#112636]/5">
+            <img src="https://images.pexels.com/photos/18069661/pexels-photo-18069661.jpeg?auto=compress&cs=tinysrgb&w=500&h=625&fit=crop" data-fallback="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=500&fit=crop" alt="Saima Chowdhury, Bangladeshi visa specialist" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-[#112636]">Saima Chowdhury</h3>
+            <p class="text-[#ffd600] text-sm font-semibold mt-0.5">Head of Visa Strategy</p>
+            <p class="text-gray-500 text-xs mt-2">Embassy & interview prep</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#112636]/5">
+            <img src="https://images.pexels.com/photos/7179687/pexels-photo-7179687.jpeg?auto=compress&cs=tinysrgb&w=500&h=625&fit=crop" data-fallback="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=500&fit=crop" alt="Imran Hossain, Bangladeshi placement director" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-[#112636]">Imran Hossain</h3>
+            <p class="text-[#ffd600] text-sm font-semibold mt-0.5">Director of Placements</p>
+            <p class="text-gray-500 text-xs mt-2">Australia & Canada pathways</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#112636]/5">
+            <img src="https://images.pexels.com/photos/18069658/pexels-photo-18069658.jpeg?auto=compress&cs=tinysrgb&w=500&h=625&fit=crop" data-fallback="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=500&fit=crop" alt="Nadia Islam, Bangladeshi documentation lead" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-[#112636]">Nadia Islam</h3>
+            <p class="text-[#ffd600] text-sm font-semibold mt-0.5">SOP & Documentation Lead</p>
+            <p class="text-gray-500 text-xs mt-2">Premium application writing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-[#112636]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-2">Dhaka Hub · Global Reach</h2>
+        <p class="text-white/60 text-sm max-w-md mx-auto">Country desks, live tracking, and full visa documentation support.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-2">Dhanmondi Headquarters</h3>
+          <p class="text-white/60 text-sm">Dedicated counselors for UK, Canada, Australia, USA & Europe.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-2">Live Transparency</h3>
+          <p class="text-white/60 text-sm">Offers, CAS/I-20, finances, and visa status — always visible.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-2">Documentation Desk</h3>
+          <p class="text-white/60 text-sm">MOI, GIC, sponsor letters & embassy-ready dossiers.</p>
+        </div>
+      </div>
+      <div class="mt-12 grid lg:grid-cols-2 gap-8 items-center">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-fallback="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Graduates on university campus" class="rounded-2xl shadow-2xl h-64 w-full object-cover">
+        <div class="text-center lg:text-left">
+          <p class="text-5xl font-bold text-[#ffd600]">98%</p>
+          <p class="text-white text-lg font-semibold mt-2 mb-4">Visa Success Rate</p>
+          <a href="contact.html#book-session" class="inline-block bg-[#ffd600] text-[#112636] px-8 py-3.5 rounded-lg font-bold hover:bg-[#ffe033] transition-all">Book a Session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#112636] border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div><img src="assets/Edroll 2.png" alt="Edroll Education" class="h-10 mb-4"><p class="text-white/50 text-sm leading-relaxed">Transparent study abroad consultancy helping Bangladeshi students reach world-class universities.</p></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="index.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Home</a></li><li><a href="about.html" class="text-[#ffd600]">About</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Destinations</a></li><li><a href="services.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Services</a></li><li><a href="contact.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Contact</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Destinations</h4><ul class="space-y-2 text-sm"><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">United Kingdom</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Canada</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">Australia</a></li><li><a href="destinations.html" class="text-white/50 hover:text-[#ffd600] transition-colors">USA & Europe</a></li></ul></div>
+        <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Contact</h4><ul class="space-y-2 text-sm text-white/50"><li>Dhaka, Bangladesh</li><li>+880 1700-000000</li><li>info@edrolleducation.com</li><li>Sat–Thu: 10 AM – 7 PM</li></ul></div>
+      </div>
+      <div class="border-t border-white/10 pt-8 sm:flex sm:justify-between gap-4"><p class="text-white/40 text-sm">&copy; 2026 Edroll Education. All rights reserved.</p><p class="text-white/40 text-sm">Built for global student success.</p></div>
+    </div>
+  </footer>
+</body>
+</html>
